@@ -1,0 +1,73 @@
+2026-03-09 19:49:21 | e2e_happy_path | START | INFO | Starting E2E happy-path test
+2026-03-09 19:49:21 | e2e_happy_path | register | INFO | POST http://localhost:8001/users/register
+2026-03-09 19:49:21 | e2e_happy_path | register | INFO | User already registered, continuing
+2026-03-09 19:49:21 | e2e_happy_path | login | INFO | POST http://localhost:8001/users/login
+2026-03-09 19:49:21 | e2e_happy_path | login | PASS | Got JWT token
+2026-03-09 19:49:21 | e2e_happy_path | create_order | INFO | POST http://localhost:8002/orders
+2026-03-09 19:49:21 | e2e_happy_path | create_order | PASS | Order created: 9a536f16-df0d-4a40-ba46-bdfde45f1e00, status=pending
+2026-03-09 19:49:23 | e2e_happy_path | wait_order | INFO | Status poll got 502: 
+2026-03-09 19:49:27 | e2e_happy_path | wait_order | INFO | Status poll got 502: 
+2026-03-09 19:49:30 | e2e_happy_path | wait_order | INFO | Status poll got 502: 
+2026-03-09 19:49:33 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:35 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:37 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:39 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:42 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:44 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:46 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:48 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:51 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:53 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:55 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:49:57 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:50:00 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:50:02 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:50:06 | e2e_happy_path | wait_order | INFO | Status poll got 502: 
+2026-03-09 19:50:09 | e2e_happy_path | wait_order | INFO | Status poll got 502: 
+2026-03-09 19:50:13 | e2e_happy_path | wait_order | INFO | Status poll got 502: 
+2026-03-09 19:50:15 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:50:18 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:50:20 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:50:22 | e2e_happy_path | wait_order | FAIL | Timeout waiting for statuses {'failed', 'paid'}
+2026-03-09 19:50:22 | e2e_happy_path | analytics | INFO | GET http://localhost:8004/analytics/summary
+2026-03-09 19:50:22 | e2e_happy_path | analytics | PASS | Summary: {'total_orders': 4, 'total_payments': 6, 'successful_payments': 5, 'total_amount': 499.95, 'conversion_rate': 1.25}
+2026-03-09 19:50:22 | e2e_happy_path | RESULT | FAIL | 
+2026-03-09 19:58:38 | e2e_happy_path | START | INFO | Starting E2E happy-path test
+2026-03-09 19:58:38 | e2e_happy_path | register | INFO | POST http://localhost:8001/users/register
+2026-03-09 19:58:38 | e2e_happy_path | register | INFO | User already registered, continuing
+2026-03-09 19:58:38 | e2e_happy_path | login | INFO | POST http://localhost:8001/users/login
+2026-03-09 19:58:38 | e2e_happy_path | login | PASS | Got JWT token
+2026-03-09 19:58:38 | e2e_happy_path | create_order | INFO | POST http://localhost:8002/orders
+2026-03-09 19:58:38 | e2e_happy_path | create_order | PASS | Order created: f8467a0f-ff75-4893-9133-0cecd1874fb0, status=pending
+2026-03-09 19:58:39 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:41 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:43 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:45 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:48 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:50 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:52 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:54 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:56 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:58:59 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:01 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:03 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:05 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:07 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:09 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:12 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:14 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:16 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:18 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:20 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:23 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:25 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:27 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:29 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:32 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:34 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:36 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:38 | e2e_happy_path | wait_order | INFO | Current status=pending
+2026-03-09 19:59:40 | e2e_happy_path | wait_order | FAIL | Timeout waiting for statuses {'failed', 'paid'}
+2026-03-09 19:59:40 | e2e_happy_path | analytics | INFO | GET http://localhost:8004/analytics/summary
+2026-03-09 19:59:40 | e2e_happy_path | analytics | PASS | Summary: {'total_orders': 5, 'total_payments': 7, 'successful_payments': 6, 'total_amount': 599.94, 'conversion_rate': 1.2}
+2026-03-09 19:59:40 | e2e_happy_path | RESULT | FAIL | 

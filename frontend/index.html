@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Коммерческая микросервисная информационная система</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Petro demo</p>
+        <h1>Коммерческая микросервисная информационная система</h1>
+        <p class="subtitle">Демонстрация высокой доступности и отказоустойчивости</p>
+      </div>
+      <nav class="external-links" aria-label="Инфраструктура">
+        <a href="http://localhost:15672" target="_blank" rel="noreferrer">RabbitMQ</a>
+        <a href="http://localhost:9090" target="_blank" rel="noreferrer">Prometheus</a>
+        <a href="http://localhost:3000" target="_blank" rel="noreferrer">Grafana</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="section section-wide" aria-labelledby="services-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Инфраструктура</p>
+            <h2 id="services-title">Состояние сервисов</h2>
+          </div>
+          <button id="check-all-services" type="button">Проверить все</button>
+        </div>
+        <div id="services-grid" class="services-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="auth-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Users Service</p>
+            <h2 id="auth-title">Регистрация и авторизация</h2>
+          </div>
+          <span id="auth-state" class="state-pill muted">не выполнен вход</span>
+        </div>
+        <form id="auth-form" class="form-grid">
+          <label>
+            Email
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            Password
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <div class="button-row">
+            <button id="register-btn" type="button">Зарегистрировать</button>
+            <button id="login-btn" type="button">Войти</button>
+          </div>
+        </form>
+        <div class="result-panel">
+          <div class="result-row">
+            <span>Текущий пользователь</span>
+            <strong id="current-email">-</strong>
+          </div>
+          <div class="button-row">
+            <button id="profile-btn" type="button">Проверить профиль</button>
+            <button id="logout-btn" type="button" class="secondary">Выйти</button>
+          </div>
+          <pre id="auth-output"></pre>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="create-order-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Orders Service</p>
+            <h2 id="create-order-title">Создание заказа</h2>
+          </div>
+          <span id="order-state" class="state-pill muted">ожидает</span>
+        </div>
+        <form class="form-grid">
+          <label>
+            Сумма заказа
+            <input id="order-amount" type="number" min="0.01" step="0.01" value="99.99">
+          </label>
+          <label>
+            Валюта
+            <input id="order-currency" type="text" value="USD" maxlength="8">
+          </label>
+          <div class="button-row">
+            <button id="create-order-btn" type="button">Создать заказ</button>
+            <button id="refresh-order-btn" type="button" class="secondary">Обновить статус заказа</button>
+          </div>
+        </form>
+        <dl id="latest-order" class="details-list"></dl>
+      </section>
+
+      <section class="section section-wide" aria-labelledby="orders-list-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Orders Service</p>
+            <h2 id="orders-list-title">Мои заказы</h2>
+          </div>
+          <button id="load-orders-btn" type="button">Загрузить мои заказы</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Сумма</th>
+                <th>Валюта</th>
+                <th>Статус</th>
+                <th>payment_id</th>
+                <th>Дата создания</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr><td colspan="6" class="empty">Заказы еще не загружены</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="payments-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Payments Service</p>
+            <h2 id="payments-title">Платежи и идемпотентность</h2>
+          </div>
+          <button id="new-idem-key-btn" type="button" class="secondary">Новый ключ</button>
+        </div>
+        <form class="form-grid">
+          <label>
+            order_id
+            <input id="payment-order-id" type="text">
+          </label>
+          <label>
+            amount
+            <input id="payment-amount" type="number" min="0.01" step="0.01" value="99.99">
+          </label>
+          <label>
+            currency
+            <input id="payment-currency" type="text" value="USD" maxlength="8">
+          </label>
+          <label>
+            Idempotency-Key
+            <input id="idempotency-key" type="text">
+          </label>
+          <div class="button-row">
+            <button id="create-payment-btn" type="button">Создать платеж</button>
+            <button id="repeat-payment-btn" type="button" class="secondary">Повторить с тем же Idempotency-Key</button>
+          </div>
+        </form>
+        <div class="compare-grid">
+          <pre id="payment-output-first"></pre>
+          <pre id="payment-output-repeat"></pre>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="analytics-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Analytics Service</p>
+            <h2 id="analytics-title">Аналитика</h2>
+          </div>
+          <button id="load-analytics-btn" type="button">Загрузить аналитику</button>
+        </div>
+        <div id="analytics-cards" class="metric-grid"></div>
+        <div id="analytics-chart" class="bar-chart" aria-label="Визуализация аналитики"></div>
+      </section>
+
+      <section class="section section-wide" aria-labelledby="resilience-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Graceful degradation</p>
+            <h2 id="resilience-title">Демонстрация отказоустойчивости</h2>
+          </div>
+        </div>
+        <p class="notice">
+          Аналитика является вспомогательным сервисом. При ее недоступности основной сценарий создания заказа не должен блокироваться.
+        </p>
+        <ol class="scenario-list">
+          <li>Остановить Analytics: <code>docker compose stop analytics</code></li>
+          <li>Создать заказ через интерфейс</li>
+          <li>Показать, что заказ и платеж продолжают работать</li>
+          <li>Запустить Analytics: <code>docker compose start analytics</code></li>
+        </ol>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

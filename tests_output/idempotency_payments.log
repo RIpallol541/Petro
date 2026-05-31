@@ -1,0 +1,4 @@
+2026-03-09 20:17:57 | idempotency_payments | START | INFO | Checking Payments idempotency
+2026-03-09 20:17:58 | idempotency_payments | first_call | PASS | status=200 body={"id":"94f3712b-1f65-4dbb-a3bf-8ce1f122e254","order_id":"78b188e5-1d36-4c5d-9881-1a904fb5b9b0","amount":123.45,"currency":"USD","status":"succeeded","created_at":"2026-03-09T20:17:58.111857+00:00"}
+2026-03-09 20:17:58 | idempotency_payments | second_call_same_key | PASS | status1=200, status2=200
+2026-03-09 20:17:58 | idempotency_payments | RESULT | PASS | 

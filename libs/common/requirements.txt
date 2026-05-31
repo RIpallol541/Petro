@@ -1,0 +1,7 @@
+# Dependencies used by libs/common (install in each service that uses it)
+pydantic-settings>=2.0.0
+prometheus-client>=0.19.0
+tenacity>=8.2.0
+pybreaker>=1.0.0
+httpx>=0.25.0
+pika>=1.3.0
