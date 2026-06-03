@@ -3,6 +3,7 @@ const API = {
   orders: "http://localhost:8002",
   payments: "http://localhost:8003",
   analytics: "http://localhost:8004",
+  control: "http://localhost:8005",
 };
 
 const services = [
@@ -17,6 +18,7 @@ const state = {
   email: localStorage.getItem("petro.email") || "",
   latestOrder: null,
   lastPayment: null,
+  orderCreating: false,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -109,11 +111,28 @@ function renderServicesSkeleton() {
           <span class="state-pill muted" data-status>ожидает</span>
           <div class="button-row" style="margin-top: 12px;">
             <button type="button" data-check-service="${service.key}">Проверить</button>
+            <button type="button" class="secondary" data-stop-service="${service.key}">Стоп</button>
+            <button type="button" data-start-service="${service.key}">Старт</button>
           </div>
         </article>
       `,
     )
     .join("");
+}
+
+async function controlService(key, action) {
+  const btn = document.querySelector(`[data-${action}-service="${key}"]`);
+  setBusy(btn, true);
+  try {
+    await fetch(`${API.control}/control/${key}/${action}`, { method: "POST" });
+    showToast(`${key} — ${action === "stop" ? "остановлен" : "запущен"}`);
+    if (action === "start") await new Promise((r) => setTimeout(r, 2500));
+    await checkService(services.find((s) => s.key === key));
+  } catch (e) {
+    showToast(`Ошибка: ${e.message}`);
+  } finally {
+    setBusy(btn, false);
+  }
 }
 
 async function checkEndpoint(url) {
@@ -227,6 +246,8 @@ function logoutUser() {
 }
 
 async function createOrder() {
+  if (state.orderCreating) return;
+  state.orderCreating = true;
   const button = $("create-order-btn");
   setBusy(button, true);
   try {
@@ -248,6 +269,7 @@ async function createOrder() {
     fillLatestOrder({ status: error.status || "error", id: error.message });
     showToast(`Заказ: ${error.message}`);
   } finally {
+    state.orderCreating = false;
     setBusy(button, false);
   }
 }
@@ -393,6 +415,12 @@ function bindEvents() {
   $("load-analytics-btn").addEventListener("click", loadAnalytics);
   document.querySelectorAll("[data-check-service]").forEach((button) => {
     button.addEventListener("click", () => checkService(services.find((item) => item.key === button.dataset.checkService)));
+  });
+  document.querySelectorAll("[data-stop-service]").forEach((button) => {
+    button.addEventListener("click", () => controlService(button.dataset.stopService, "stop"));
+  });
+  document.querySelectorAll("[data-start-service]").forEach((button) => {
+    button.addEventListener("click", () => controlService(button.dataset.startService, "start"));
   });
 }
 
